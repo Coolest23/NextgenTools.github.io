@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGenTools - All AI Tools in One Place</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border-color: #404040;
+            --shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            background: var(--bg-primary);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-link {
+            padding: 0.6rem 1.2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: all 0.3s;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-secondary);
+        }
+
+        .nav-link.active {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .icon-btn:hover {
+            background: var(--primary-gradient);
+            transform: scale(1.1);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.3rem;
+            pointer-events: none;
+        }
+
+        .filters-section {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .categories {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.65rem 1.3rem;
+            background: var(--bg-secondary);
+            border: 2px solid transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: var(--text-primary);
+        }
+
+        .category-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .category-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .sort-select {
+            padding: 0.6rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: auto;
+        }
+
+        .view-btn {
+            padding: 0.6rem 1rem;
+            border: 2px solid var(--border-color);
+            background: var(--bg-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-primary);
+        }
+
+        .view-btn:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        .view-btn:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        .view-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .tools-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .tool-card {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .tool-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--primary-gradient);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .tool-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .favorite-btn, .compare-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            padding: 0.3rem;
+        }
+
+        .favorite-btn:hover, .compare-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .tool-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .tool-rating {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #ffd700;
+        }
+
+        .tool-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .tool-tag {
+            padding: 0.35rem 0.9rem;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .tool-tag.free {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .tool-tag.premium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .use-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .use-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .content-card {
+            background: var(--bg-primary);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .content-card h2 {
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .content-card h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .content-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .content-card ul {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .content-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .favorite-tool-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .compare-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .remove-compare {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .nav-link {
+                font-size: 0.85rem;
+                padding: 0.5rem 0.8rem;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo" id="logoBtn">⚡ NextGenTools</div>
+            
+            <nav class="nav-menu">
+                <button class="nav-link active" id="homeNav">🏠 Home</button>
+                <button class="nav-link" id="favoritesNav">❤️ Favorites</button>
+                <button class="nav-link" id="compareNav">⚖️ Compare</button>
+                <button class="nav-link" id="aboutNav">ℹ️ About</button>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="icon-btn" id="darkModeBtn" title="Toggle Dark Mode">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <div id="homePage" class="page active">
+        <div class="container">
+            <div class="hero">
+                <h1>🚀 All AI Tools in One Place</h1>
+                <p>Discover, compare, and use 75+ best AI tools</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="toolCount">75+</div>
+                        <div class="stat-label">AI Tools</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">Categories</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Free Access</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <input type="text" class="search-box" id="searchBox" placeholder="Search 75+ AI tools...">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="filters-section">
+                <div class="categories" id="categories"></div>
+                
+                <div class="filter-options">
+                    <span style="font-weight: 600; color: var(--text-secondary);">Sort:</span>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="popular">Most Popular</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="name">Name (A-Z)</option>
+                    </select>
+                    
+                    <div class="view-toggle">
+                        <button class="view-btn active" id="gridViewBtn">📱</button>
+                        <button class="view-btn" id="listViewBtn">📋</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tools-grid" id="toolsGrid"></div>
+        </div>
+    </div>
+
+    <div id="favoritesPage" class="page">
+        <div class="container">
+            <div class="content-card">
+                <h2>❤️ Your Favorite Tools</h2>
+                <p>Quick access to your saved AI tools</p>
+                <div id="favoritesContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="comparePage" class="page">
+        <div class="container">
+            <div class="content-card">
+                <h2>⚖️ Compare AI Tools</h2>
+                <p>Compare up to 4 tools side-by-side. Click the ⚖️ button on any tool to add it here.</p>
+                <div id="compareContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="aboutPage" class="page">
+        <div class="container">
+            <div class="content-card">
+                <h2>About NextGenTools</h2>
+                <p>NextGenTools is your comprehensive platform for discovering and accessing the best AI tools available. We've curated 75+ cutting-edge AI tools across 10 categories to help you work smarter, create better, and achieve more.</p>
+                
+                <h3>✨ Features</h3>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🔍</div>
+                        <div class="feature-title">Smart Search</div>
+                        <p style="font-size: 0.9rem;">Find tools by name, description, or tags</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚖️</div>
+                        <div class="feature-title">Tool Comparison</div>
+                        <p style="font-size: 0.9rem;">Compare up to 4 tools side-by-side</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">❤️</div>
+                        <div class="feature-title">Favorites</div>
+                        <p style="font-size: 0.9rem;">Save your preferred tools for quick access</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🌙</div>
+                        <div class="feature-title">Dark Mode</div>
+                        <p style="font-size: 0.9rem;">Eye-friendly dark theme</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📱</div>
+                        <div class="feature-title">Responsive</div>
+                        <p style="font-size: 0.9rem;">Works perfectly on all devices</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⭐</div>
+                        <div class="feature-title">Ratings</div>
+                        <p style="font-size: 0.9rem;">See ratings and reviews for each tool</p>
+                    </div>
+                </div>
+
+                <h3>📊 Categories</h3>
+                <ul>
+                    <li>Text & Writing - AI assistants, grammar checkers, content generators</li>
+                    <li>Image Generation - AI art, photo editing, design tools</li>
+                    <li>Video & Audio - Video creation, voice generation, music AI</li>
+                    <li>Code & Development - AI coding assistants, code completion</li>
+                    <li>Productivity - Task management, note-taking, meeting tools</li>
+                    <li>Design - UI/UX tools, logo makers, color palettes</li>
+                    <li>Research & Learning - Academic search, paper summarization</li>
+                    <li>Marketing & SEO - Content marketing, social media, SEO</li>
+                    <li>Data & Analytics - Data analysis, visualization, ML platforms</li>
+                </ul>
+
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 12px; margin-top: 2rem;">
+                    <p><strong>⚠️ Disclaimer:</strong> NextGenTools is a directory platform. We provide links to external AI tools and are not affiliated with them. Please review each tool's terms of service, privacy policy, and pricing before use.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tools = [
+            {name: "ChatGPT", description: "OpenAI's conversational AI for questions, writing, coding, and creative tasks", icon: "💬", category: "text", tags: ["Chat", "Writing", "Free"], url: "https://chat.openai.com", rating: 5, reviews: 1250},
+            {name: "Claude", description: "Anthropic's advanced AI assistant for analysis, writing, and complex reasoning", icon: "🤖", category: "text", tags: ["Chat", "Analysis", "Free"], url: "https://claude.ai", rating: 5, reviews: 890},
+            {name: "Gemini", description: "Google's multimodal AI for creative tasks and research", icon: "✨", category: "text", tags: ["Chat", "Multimodal", "Free"], url: "https://gemini.google.com", rating: 5, reviews: 1100},
+            {name: "Perplexity AI", description: "AI-powered search engine with cited sources", icon: "🔍", category: "research", tags: ["Search", "Research", "Free"], url: "https://www.perplexity.ai", rating: 5, reviews: 650},
+            {name: "DALL-E 3", description: "Create stunning images from text descriptions", icon: "🎨", category: "image", tags: ["Art", "Design", "Free"], url: "https://openai.com/dall-e-3", rating: 5, reviews: 980},
+            {name: "Midjourney", description: "High-quality AI art generation", icon: "🖼️", category: "image", tags: ["Art", "Professional", "Premium"], url: "https://www.midjourney.com", rating: 5, reviews: 1450},
+            {name: "Stable Diffusion", description: "Open-source image generation", icon: "🌈", category: "image", tags: ["Open Source", "Free"], url: "https://stability.ai", rating: 5, reviews: 870},
+            {name: "Leonardo.ai", description: "AI art generator for game assets and illustrations", icon: "🦁", category: "image", tags: ["Game Design", "Free"], url: "https://leonardo.ai", rating: 4, reviews: 560},
+            {name: "RunwayML", description: "AI video editing and generation tools", icon: "🎬", category: "video", tags: ["Video", "Editing", "Free"], url: "https://runwayml.com", rating: 5, reviews: 680},
+            {name: "ElevenLabs", description: "AI voice generation and text-to-speech", icon: "🎤", category: "video", tags: ["Voice", "Audio", "Free"], url: "https://elevenlabs.io", rating: 5, reviews: 920},
+            {name: "Suno AI", description: "Generate music and songs from text prompts", icon: "🎵", category: "video", tags: ["Music", "Creative", "Free"], url: "https://suno.ai", rating: 5, reviews: 670},
+            {name: "GitHub Copilot", description: "AI pair programmer for code completion", icon: "👨‍💻", category: "code", tags: ["Coding", "IDE", "Premium"], url: "https://github.com/features/copilot", rating: 5, reviews: 1340},
+            {name: "Cursor", description: "AI-powered code editor built for productivity", icon: "⚡", category: "code", tags: ["IDE", "AI Coding", "Free"], url: "https://cursor.sh", rating: 5, reviews: 890},
+            {name: "Replit AI", description: "Code with AI assistance in your browser", icon: "🔧", category: "code", tags: ["Coding", "IDE", "Free"], url: "https://replit.com", rating: 4, reviews: 670},
+            {name: "Grammarly", description: "AI writing assistant for grammar and style", icon: "✏️", category: "text", tags: ["Writing", "Grammar", "Free"], url: "https://www.grammarly.com", rating: 5, reviews: 2100},
+            {name: "QuillBot", description: "Paraphrasing and summarization tool", icon: "📝", category: "text", tags: ["Paraphrase", "Free"], url: "https://quillbot.com", rating: 4, reviews: 890},
+            {name: "Jasper AI", description: "AI copywriting for marketing content", icon: "📢", category: "marketing", tags: ["Marketing", "Premium"], url: "https://www.jasper.ai", rating: 4, reviews: 780},
+            {name: "Copy.ai", description: "AI content generator for marketing", icon: "🚀", category: "marketing", tags: ["Marketing", "Free"], url: "https://www.copy.ai", rating: 4, reviews: 650},
+            {name: "Notion AI", description: "AI writing partner built into Notion", icon: "📋", category: "productivity", tags: ["Notes", "Premium"], url: "https://www.notion.so/product/ai", rating: 5, reviews: 1150},
+            {name: "Otter.ai", description: "AI meeting transcription and note-taking", icon: "🦦", category: "productivity", tags: ["Transcription", "Free"], url: "https://otter.ai", rating: 5, reviews: 890},
+            {name: "Gamma", description: "Create docs and presentations with AI", icon: "🎯", category: "productivity", tags: ["Presentations", "Free"], url: "https://gamma.app", rating: 5, reviews: 670},
+            {name: "ChatPDF", description: "Chat with any PDF document", icon: "📄", category: "productivity", tags: ["PDF", "Free"], url: "https://www.chatpdf.com", rating: 5, reviews: 780},
+            {name: "Canva AI", description: "Design platform with AI-powered tools", icon: "🎨", category: "design", tags: ["Design", "Free"], url: "https://www.canva.com", rating: 5, reviews: 1890},
+            {name: "Remove.bg", description: "Remove image backgrounds automatically", icon: "🖼️", category: "design", tags: ["Image Editing", "Free"], url: "https://www.remove.bg", rating: 5, reviews: 1250},
+            {name: "Figma AI", description: "AI features in Figma for design", icon: "🎯", category: "design", tags: ["UI/UX", "Free"], url: "https://www.figma.com", rating: 5, reviews: 920},
+            {name: "Consensus", description: "AI search for research papers", icon: "🔬", category: "research", tags: ["Research", "Free"], url: "https://consensus.app", rating: 5, reviews: 620},
+            {name: "Elicit", description: "AI research assistant", icon: "📚", category: "research", tags: ["Research", "Free"], url: "https://elicit.org", rating: 5, reviews: 580},
+            {name: "Semantic Scholar", description: "AI-powered literature search", icon: "🎓", category: "research", tags: ["Research", "Academic", "Free"], url: "https://www.semanticscholar.org", rating: 5, reviews: 740},
+            {name: "HuggingFace", description: "ML models and datasets platform", icon: "🤗", category: "data", tags: ["ML", "Open Source", "Free"], url: "https://huggingface.co", rating: 5, reviews: 1230},
+            {name: "Tableau", description: "Data visualization and analytics", icon: "📊", category: "data", tags: ["Analytics", "Premium"], url: "https://www.tableau.com", rating: 5, reviews: 980},
+            {name: "DataRobot", description: "Automated machine learning platform", icon: "🤖", category: "data", tags: ["ML", "Enterprise"], url: "https://www.datarobot.com", rating: 4, reviews: 450},
+            {name: "Synthesia", description: "Create AI videos with avatars", icon: "🎥", category: "video", tags: ["Video", "Premium"], url: "https://www.synthesia.io", rating: 5, reviews: 780},
+            {name: "Pictory", description: "Turn text into video automatically", icon: "📹", category: "video", tags: ["Video", "Free"], url: "https://pictory.ai", rating: 4, reviews: 520},
+            {name: "Descript", description: "All-in-one audio and video editing", icon: "🎙️", category: "video", tags: ["Editing", "Premium"], url: "https://www.descript.com", rating: 5, reviews: 890},
+            {name: "Surfer SEO", description: "AI-powered SEO content optimization", icon: "🏄", category: "marketing", tags: ["SEO", "Premium"], url: "https://surferseo.com", rating: 5, reviews: 670},
+            {name: "Writesonic", description: "AI writing for blogs and ads", icon: "✍️", category: "marketing", tags: ["Writing", "Free"], url: "https://writesonic.com", rating: 4, reviews: 750},
+            {name: "Simplified", description: "All-in-one design and marketing", icon: "🎭", category: "marketing", tags: ["Marketing", "Free"], url: "https://simplified.com", rating: 4, reviews: 590},
+            {name: "Beautiful.ai", description: "AI-powered presentation maker", icon: "📊", category: "productivity", tags: ["Presentations", "Premium"], url: "https://www.beautiful.ai", rating: 4, reviews: 430},
+            {name: "Fireflies.ai", description: "AI meeting assistant and recorder", icon: "🔥", category: "productivity", tags: ["Meetings", "Free"], url: "https://fireflies.ai", rating: 5, reviews: 810},
+            {name: "Wordtune", description: "AI writing companion and rewriter", icon: "📝", category: "text", tags: ["Writing", "Free"], url: "https://www.wordtune.com", rating: 4, reviews: 720},
+            {name: "Rytr", description: "AI writing assistant for content", icon: "✨", category: "text", tags: ["Writing", "Free"], url: "https://rytr.me", rating: 4, reviews: 680},
+            {name: "Looka", description: "AI logo and brand kit designer", icon: "🎨", category: "design", tags: ["Logo", "Premium"], url: "https://looka.com", rating: 4, reviews: 850},
+            {name: "Uizard", description: "AI-powered UI design tool", icon: "🖌️", category: "design", tags: ["UI/UX", "Free"], url: "https://uizard.io", rating: 4, reviews: 420},
+            {name: "Cleanup.pictures", description: "Remove objects from photos with AI", icon: "🧹", category: "image", tags: ["Editing", "Free"], url: "https://cleanup.pictures", rating: 5, reviews: 920},
+            {name: "Prisma", description: "AI photo editor and art filters", icon: "🎨", category: "image", tags: ["Editing", "Free"], url: "https://prisma-ai.com", rating: 4, reviews: 1100},
+            {name: "Playground AI", description: "Free AI image creator", icon: "🎪", category: "image", tags: ["Art", "Free"], url: "https://playgroundai.com", rating: 4, reviews: 650},
+            {name: "Craiyon", description: "Free AI image generator", icon: "🖍️", category: "image", tags: ["Art", "Free"], url: "https://www.craiyon.com", rating: 4, reviews: 780},
+            {name: "Murf AI", description: "AI voice generator for voiceovers", icon: "🎙️", category: "video", tags: ["Voice", "Premium"], url: "https://murf.ai", rating: 5, reviews: 710},
+            {name: "Soundraw", description: "AI music generator for creators", icon: "🎶", category: "video", tags: ["Music", "Premium"], url: "https://soundraw.io", rating: 4, reviews: 540},
+            {name: "Tabnine", description: "AI code completion for developers", icon: "💻", category: "code", tags: ["Coding", "Free"], url: "https://www.tabnine.com", rating: 5, reviews: 1120},
+            {name: "Codeium", description: "Free AI coding assistant", icon: "⚙️", category: "code", tags: ["Coding", "Free"], url: "https://codeium.com", rating: 5, reviews: 730},
+            {name: "Phind", description: "AI search engine for developers", icon: "🔎", category: "code", tags: ["Search", "Free"], url: "https://www.phind.com", rating: 5, reviews: 650}
+        ];
+
+        let state = {
+            favorites: new Set(JSON.parse(localStorage.getItem('favorites') || '[]')),
+            compareList: JSON.parse(localStorage.getItem('compareList') || '[]'),
+            currentCategory: 'all',
+            currentSort: 'popular',
+            currentView: 'grid',
+            searchQuery: ''
+        };
+
+        const categories = [
+            {id: 'all', name: 'All Tools'},
+            {id: 'text', name: 'Text & Writing'},
+            {id: 'image', name: 'Image'},
+            {id: 'video', name: 'Video & Audio'},
+            {id: 'code', name: 'Code'},
+            {id: 'productivity', name: 'Productivity'},
+            {id: 'design', name: 'Design'},
+            {id: 'research', name: 'Research'},
+            {id: 'marketing', name: 'Marketing'},
+            {id: 'data', name: 'Data'}
+        ];
+
+        function init() {
+            renderCategories();
+            renderTools();
+            setupEventListeners();
+            updateStats();
+            loadDarkMode();
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categories');
+            container.innerHTML = categories.map(cat => `
+                <button class="category-btn ${cat.id === 'all' ? 'active' : ''}" data-category="${cat.id}">
+                    ${cat.name}
+                </button>
+            `).join('');
+        }
+
+        function getFilteredTools() {
+            let filtered = tools;
+
+            if (state.currentCategory !== 'all') {
+                filtered = filtered.filter(t => t.category === state.currentCategory);
+            }
+
+            if (state.searchQuery) {
+                const query = state.searchQuery.toLowerCase();
+                filtered = filtered.filter(t => 
+                    t.name.toLowerCase().includes(query) ||
+                    t.description.toLowerCase().includes(query) ||
+                    t.tags.some(tag => tag.toLowerCase().includes(query))
+                );
+            }
+
+            filtered = [...filtered].sort((a, b) => {
+                switch(state.currentSort) {
+                    case 'rating':
+                        return b.rating - a.rating || b.reviews - a.reviews;
+                    case 'name':
+                        return a.name.localeCompare(b.name);
+                    default:
+                        return b.reviews - a.reviews;
+                }
+            });
+
+            return filtered;
+        }
+
+        function renderTools() {
+            const grid = document.getElementById('toolsGrid');
+            const filtered = getFilteredTools();
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🔍</div>
+                        <h3>No tools found</h3>
+                        <p>Try adjusting your search or filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(tool => {
+                const isFavorite = state.favorites.has(tool.name);
+                const isInCompare = state.compareList.some(t => t.name === tool.name);
+                return `
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-icon">${tool.icon}</div>
+                            <div class="tool-actions">
+                                <button class="favorite-btn" data-tool="${tool.name}" title="Add to favorites">
+                                    ${isFavorite ? '❤️' : '🤍'}
+                                </button>
+                                <button class="compare-btn" data-tool="${tool.name}" title="Add to compare">
+                                    ${isInCompare ? '✅' : '⚖️'}
+                                </button>
+                            </div>
+                        </div>
+                        <h3 class="tool-title">${tool.name}</h3>
+                        <p class="tool-description">${tool.description}</p>
+                        <div class="tool-rating">
+                            <span class="stars">${'⭐'.repeat(tool.rating)}</span>
+                            <span style="color: var(--text-secondary);">(${tool.reviews.toLocaleString()} reviews)</span>
+                        </div>
+                        <div class="tool-tags">
+                            ${tool.tags.map(tag => {
+                                const isPremium = tag.toLowerCase() === 'premium';
+                                const isFree = tag.toLowerCase() === 'free';
+                                const className = isPremium ? 'premium' : isFree ? 'free' : '';
+                                return `<span class="tool-tag ${className}">${tag}</span>`;
+                            }).join('')}
+                        </div>
+                        <button class="use-btn" data-url="${tool.url}">
+                            Try ${tool.name} →
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            attachToolCardListeners();
+        }
+
+        function attachToolCardListeners() {
+            document.querySelectorAll('.favorite-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleFavorite(btn.dataset.tool);
+                });
+            });
+
+            document.querySelectorAll('.compare-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleCompare(btn.dataset.tool);
+                });
+            });
+
+            document.querySelectorAll('.use-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    window.open(btn.dataset.url, '_blank');
+                });
+            });
+        }
+
+        function toggleFavorite(name) {
+            if (state.favorites.has(name)) {
+                state.favorites.delete(name);
+            } else {
+                state.favorites.add(name);
+            }
+            localStorage.setItem('favorites', JSON.stringify([...state.favorites]));
+            renderTools();
+            if (document.getElementById('favoritesPage').classList.contains('active')) {
+                renderFavorites();
+            }
+        }
+
+        function toggleCompare(name) {
+            const tool = tools.find(t => t.name === name);
+            const index = state.compareList.findIndex(t => t.name === name);
+            
+            if (index > -1) {
+                state.compareList.splice(index, 1);
+            } else {
+                if (state.compareList.length >= 4) {
+                    alert('You can only compare up to 4 tools at once');
+                    return;
+                }
+                state.compareList.push(tool);
+            }
+            
+            localStorage.setItem('compareList', JSON.stringify(state.compareList));
+            renderTools();
+            if (document.getElementById('comparePage').classList.contains('active')) {
+                renderCompare();
+            }
+        }
+
+        function renderFavorites() {
+            const container = document.getElementById('favoritesContent');
+            const favoriteTools = tools.filter(t => state.favorites.has(t.name));
+            
+            if (favoriteTools.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">❤️</div>
+                        <h3>No favorites yet</h3>
+                        <p>Start adding tools to your favorites from the home page</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = favoriteTools.map(tool => `
+                <div class="favorite-tool-card">
+                    <div class="tool-icon" style="width: 50px; height: 50px; font-size: 1.5rem;">${tool.icon}</div>
+                    <div style="flex: 1;">
+                        <h3 style="margin-bottom: 0.5rem;">${tool.name}</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">${tool.description}</p>
+                    </div>
+                    <button class="use-btn fav-use-btn" style="width: auto; padding: 0.6rem 1.5rem;" data-url="${tool.url}">
+                        Try Now →
+                    </button>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.fav-use-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    window.open(btn.dataset.url, '_blank');
+                });
+            });
+        }
+
+        function renderCompare() {
+            const container = document.getElementById('compareContent');
+            
+            if (state.compareList.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">⚖️</div>
+                        <h3>No tools to compare</h3>
+                        <p>Click the ⚖️ button on any tool to add it here</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="comparison-grid">
+                    ${state.compareList.map(tool => `
+                        <div class="compare-card">
+                            <button class="remove-compare" data-tool="${tool.name}">×</button>
+                            <div class="tool-icon" style="margin: 0 auto 1rem;">${tool.icon}</div>
+                            <h3 style="text-align: center; margin-bottom: 1rem;">${tool.name}</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">${tool.description}</p>
+                            <div style="margin-bottom: 0.5rem;">
+                                <strong>Rating:</strong> ${'⭐'.repeat(tool.rating)} (${tool.reviews.toLocaleString()})
+                            </div>
+                            <div style="margin-bottom: 0.5rem;">
+                                <strong>Category:</strong> ${tool.category.charAt(0).toUpperCase() + tool.category.slice(1)}
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <strong>Tags:</strong> ${tool.tags.join(', ')}
+                            </div>
+                            <button class="use-btn compare-use-btn" data-url="${tool.url}">
+                                Try ${tool.name} →
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            document.querySelectorAll('.remove-compare').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    toggleCompare(btn.dataset.tool);
+                });
+            });
+
+            document.querySelectorAll('.compare-use-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    window.open(btn.dataset.url, '_blank');
+                });
+            });
+        }
+
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(page + 'Page').classList.add('active');
+            document.getElementById(page + 'Nav').classList.add('active');
+            
+            if (page === 'favorites') renderFavorites();
+            if (page === 'compare') renderCompare();
+        }
+
+        function setView(view) {
+            state.currentView = view;
+            const grid = document.getElementById('toolsGrid');
+            
+            document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if (view === 'list') {
+                grid.classList.add('list-view');
+                document.getElementById('listViewBtn').classList.add('active');
+            } else {
+                grid.classList.remove('list-view');
+                document.getElementById('gridViewBtn').classList.add('active');
+            }
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+            document.getElementById('darkModeBtn').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        function loadDarkMode() {
+            const isDark = localStorage.getItem('darkMode') === 'true';
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('darkModeBtn').textContent = '☀️';
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('toolCount').textContent = tools.length;
+        }
+
+        function setupEventListeners() {
+            document.getElementById('logoBtn').addEventListener('click', () => showPage('home'));
+            document.getElementById('homeNav').addEventListener('click', () => showPage('home'));
+            document.getElementById('favoritesNav').addEventListener('click', () => showPage('favorites'));
+            document.getElementById('compareNav').addEventListener('click', () => showPage('compare'));
+            document.getElementById('aboutNav').addEventListener('click', () => showPage('about'));
+
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    state.currentCategory = e.target.dataset.category;
+                    renderTools();
+                });
+            });
+
+            document.getElementById('searchBox').addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                renderTools();
+            });
+
+            document.getElementById('sortSelect').addEventListener('change', (e) => {
+                state.currentSort = e.target.value;
+                renderTools();
+            });
+
+            document.getElementById('gridViewBtn').addEventListener('click', () => setView('grid'));
+            document.getElementById('listViewBtn').addEventListener('click', () => setView('list'));
+
+            document.getElementById('darkModeBtn').addEventListener('click', toggleDarkMode);
+        }
+
+        init();
+    </script>
+</body>
+</html>
